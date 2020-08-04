@@ -159,9 +159,9 @@ The Postgres CDC connector can also be a DataStream source. You can create a Sou
 import org.apache.flink.streaming.api.environment.StreamExecutionEnvironment;
 import org.apache.flink.streaming.api.functions.source.SourceFunction;
 import com.alibaba.ververica.cdc.debezium.StringDebeziumDeserializationSchema;
-import com.alibaba.ververica.cdc.connectors.mysql.MySQLSource;
+import com.alibaba.ververica.cdc.connectors.postgres.PostgreSQLSource;
 
-public class MySqlBinlogSourceExample {
+public class PostgreSQLSourceExample {
   public static void main(String[] args) throws Exception {
     SourceFunction<String> sourceFunction = PostgreSQLSource.<String>builder()
       .hostname("localhost")
