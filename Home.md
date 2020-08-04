@@ -8,9 +8,9 @@ The Flink CDC Connectors integrates Debezium as the engine to capture data chang
 | <a href="https://github.com/ververica/flink-cdc-connectors/wiki/MySQL-CDC-Connector">MySQL CDC</a> | MySQL | Database: 5.7, 8.0.x <br/>JDBC Driver: 8.0.16 | 1.11+ |
 | <a href="https://github.com/ververica/flink-cdc-connectors/wiki/Postgres-CDC-Connector">Postgres CDC</a> | PostgreSQL | Database: 9.6, 10, 11, 12 <br/>JDBC Driver: 42.2.12| 1.11+ |
 
-| Format | Supported Connector |
-| --- | --- |
-| <a href="https://github.com/ververica/flink-cdc-connectors/wiki/Changelog-JSON-Format">Changelog Json</a> | <a href="https://ci.apache.org/projects/flink/flink-docs-release-1.11/dev/table/connectors/kafka.html">Apache Kafka</a> |
+| Format | Supported Connector | Flink Version |
+| --- | --- | --- |
+| <a href="https://github.com/ververica/flink-cdc-connectors/wiki/Changelog-JSON-Format">Changelog Json</a> | <a href="https://ci.apache.org/projects/flink/flink-docs-release-1.11/dev/table/connectors/kafka.html">Apache Kafka</a> | 1.11+ |
 
 ## Features
 
