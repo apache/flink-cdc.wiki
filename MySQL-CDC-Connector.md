@@ -1,4 +1,14 @@
 
+* [Dependencies](#dependencies)
+  * [Maven dependency](#maven-dependency)
+  * [SQL Client JAR](#sql-client-jar)
+* [How to create a MySQL CDC table](#how-to-create-a-mysql-cdc-table)
+* [Connector Options](#connector-options)
+* [Features](#features)
+  * [Exactly-Once Processing](#exactly-once-processing)
+  * [Single Thread Reading](#single-thread-reading)
+  * [DataStream Source](#datastream-source)
+* [Data Type Mapping](#data-type-mapping)
 
 The MySQL CDC connector allows for reading snapshot data and incremental data from MySQL database. This document describes how to setup the MySQL CDC connector to run SQL queries against MySQL databases.
 
@@ -131,7 +141,7 @@ Features
 
 The MySQL CDC connector is a Flink Source connector which will read database snapshot first and then continues to read binlogs with **exactly-once processing** even failures happen. Please read [How the connector performs database snapshot](https://debezium.io/documentation/reference/1.2/connectors/mysql.html#how-the-mysql-connector-performs-database-snapshots_debezium). 
 
-### Parallel Reading
+### Single Thread Reading
 
 The MySQL CDC source can't work in parallel reading, because there is only one task can receive binlog events. 
 
