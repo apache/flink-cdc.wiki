@@ -1,10 +1,4 @@
-<span class="label label-primary">Scan Source: Bounded</span>
-<span class="label label-primary">Lookup Source: Sync Mode</span>
-<span class="label label-primary">Sink: Batch</span>
-<span class="label label-primary">Sink: Streaming Append & Upsert Mode</span>
 
-* This will be replaced by the TOC
-{:toc}
 
 The MySQL CDC connector allows for reading snapshot data and incremental data from MySQL database. This document describes how to setup the MySQL CDC connector to run SQL queries against MySQL databases.
 
@@ -137,6 +131,10 @@ Features
 
 The MySQL CDC connector is a Flink Source connector which will read database snapshot first and then continues to read binlogs with **exactly-once processing** even failures happen. Please read [How the connector performs database snapshot](https://debezium.io/documentation/reference/1.2/connectors/mysql.html#how-the-mysql-connector-performs-database-snapshots_debezium). 
 
+### Parallel Reading
+
+The MySQL CDC source can't work in parallel reading, because there is only one task can receive binlog events. 
+
 ### DataStream Source
 
 The MySQL CDC connector can also be a DataStream source. You can create a SourceFunction as the following shows:
@@ -178,25 +176,18 @@ Flink supports connect to several databases which uses dialect like MySQL, Postg
     <thead>
       <tr>
         <th class="text-left">MySQL type<a href="https://dev.mysql.com/doc/man/8.0/en/data-types.html"></a></th>
-        <th class="text-left">PostgreSQL type<a href="https://www.postgresql.org/docs/12/datatype.html"></a></th>
         <th class="text-left">Flink SQL type<a href="{% link dev/table/types.md %}"></a></th>
       </tr>
     </thead>
     <tbody>
     <tr>
       <td><code>TINYINT</code></td>
-      <td></td>
       <td><code>TINYINT</code></td>
     </tr>
     <tr>
       <td>
         <code>SMALLINT</code><br>
         <code>TINYINT UNSIGNED</code></td>
-      <td>
-        <code>SMALLINT</code><br>
-        <code>INT2</code><br>
-        <code>SMALLSERIAL</code><br>
-        <code>SERIAL2</code></td>
       <td><code>SMALLINT</code></td>
     </tr>
     <tr>
@@ -204,43 +195,29 @@ Flink supports connect to several databases which uses dialect like MySQL, Postg
         <code>INT</code><br>
         <code>MEDIUMINT</code><br>
         <code>SMALLINT UNSIGNED</code></td>
-      <td>
-        <code>INTEGER</code><br>
-        <code>SERIAL</code></td>
       <td><code>INT</code></td>
     </tr>
     <tr>
       <td>
         <code>BIGINT</code><br>
         <code>INT UNSIGNED</code></td>
-      <td>
-        <code>BIGINT</code><br>
-        <code>BIGSERIAL</code></td>
       <td><code>BIGINT</code></td>
     </tr>
    <tr>
       <td><code>BIGINT UNSIGNED</code></td>
-      <td></td>
       <td><code>DECIMAL(20, 0)</code></td>
     </tr>
     <tr>
       <td><code>BIGINT</code></td>
       <td><code>BIGINT</code></td>
-      <td><code>BIGINT</code></td>
     </tr>
     <tr>
       <td><code>FLOAT</code></td>
-      <td>
-        <code>REAL</code><br>
-        <code>FLOAT4</code></td>
       <td><code>FLOAT</code></td>
     </tr>
     <tr>
       <td>
         <code>DOUBLE</code><br>
-        <code>DOUBLE PRECISION</code></td>
-      <td>
-        <code>FLOAT8</code><br>
         <code>DOUBLE PRECISION</code></td>
       <td><code>DOUBLE</code></td>
     </tr>
@@ -248,9 +225,6 @@ Flink supports connect to several databases which uses dialect like MySQL, Postg
       <td>
         <code>NUMERIC(p, s)</code><br>
          <code>DECIMAL(p, s)</code></td>
-      <td>
-        <code>NUMERIC(p, s)</code><br>
-        <code>DECIMAL(p, s)</code></td>
       <td><code>DECIMAL(p, s)</code></td>
     </tr>
     <tr>
@@ -258,33 +232,23 @@ Flink supports connect to several databases which uses dialect like MySQL, Postg
         <code>BOOLEAN</code><br>
          <code>TINYINT(1)</code></td>
       <td><code>BOOLEAN</code></td>
-      <td><code>BOOLEAN</code></td>
     </tr>
     <tr>
-      <td><code>DATE</code></td>
       <td><code>DATE</code></td>
       <td><code>DATE</code></td>
     </tr>
     <tr>
       <td><code>TIME [(p)]</code></td>
       <td><code>TIME [(p)] [WITHOUT TIMEZONE]</code></td>
-      <td><code>TIME [(p)] [WITHOUT TIMEZONE]</code></td>
     </tr>
     <tr>
       <td><code>DATETIME [(p)]</code></td>
       <td><code>TIMESTAMP [(p)] [WITHOUT TIMEZONE]</code></td>
-      <td><code>TIMESTAMP [(p)] [WITHOUT TIMEZONE]</code></td>
     </tr>
     <tr>
       <td>
         <code>CHAR(n)</code><br>
         <code>VARCHAR(n)</code><br>
-        <code>TEXT</code></td>
-      <td>
-        <code>CHAR(n)</code><br>
-        <code>CHARACTER(n)</code><br>
-        <code>VARCHAR(n)</code><br>
-        <code>CHARACTER VARYING(n)</code><br>
         <code>TEXT</code></td>
       <td><code>STRING</code></td>
     </tr>
@@ -293,13 +257,7 @@ Flink supports connect to several databases which uses dialect like MySQL, Postg
         <code>BINARY</code><br>
         <code>VARBINARY</code><br>
         <code>BLOB</code></td>
-      <td><code>BYTEA</code></td>
       <td><code>BYTES</code></td>
-    </tr>
-    <tr>
-      <td></td>
-      <td><code>ARRAY</code></td>
-      <td><code>ARRAY</code></td>
     </tr>
     </tbody>
 </table>
