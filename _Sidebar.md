@@ -1,7 +1,7 @@
 * [Home](https://github.com/ververica/flink-cdc-connectors/wiki)
 * Connectors
-  * [MySQL CDC Connector](https://github.com/ververica/flink-cdc-connectors/wiki/MySQL-CDC-Connector)
-  * [Postgres CDC Connector](https://github.com/ververica/flink-cdc-connectors/wiki/Postgres-CDC-Connector)
+  * [MySQL CDC](https://github.com/ververica/flink-cdc-connectors/wiki/MySQL-CDC-Connector)
+  * [Postgres CDC](https://github.com/ververica/flink-cdc-connectors/wiki/Postgres-CDC-Connector)
 * Formats
   * [Changelog JSON](https://github.com/ververica/flink-cdc-connectors/wiki/Changelog-JSON-Format)
 * [Downloads](https://github.com/ververica/flink-cdc-connectors/wiki/Downloads)
