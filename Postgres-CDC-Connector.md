@@ -136,7 +136,16 @@ Connector Options
       <td>String</td>
       <td>The name of the Postgres logical decoding plug-in installed on the server. 
           Supported values are decoderbufs, wal2json, wal2json_rds, wal2json_streaming, wal2json_rds_streaming and pgoutput.</td>
-    </tr>       
+    </tr>    
+   <tr>
+      <td><h5>debezium.*</h5></td>
+      <td>optional</td>
+      <td style="word-wrap: break-word;">(none)</td>
+      <td>String</td>
+      <td>Pass-through Debezium's properties to Debezium Embedded Engine which is used to capture data changes from MySQL server.
+          For example: <code>'debezium.snapshot.mode' = 'never'</code>.
+          See more about the <a href="https://debezium.io/documentation/reference/1.2/connectors/postgresql.html#postgresql-connector-properties">Debezium's MySQL Connector properties</a></td> 
+    </tr>   
     </tbody>
 </table>
 
