@@ -130,7 +130,25 @@ Connector Options
       <td>A numeric ID of this database client, which must be unique across all currently-running database processes in the MySQL cluster.
           This connector joins the MySQL database cluster as another server (with this unique ID) so it can read the binlog.
           By default, a random number is generated between 5400 and 6400, though we recommend setting an explicit value.</td>
-    </tr>       
+    </tr> 
+    <tr>
+      <td><h5>server-time-zone</h5></td>
+      <td>optional</td>
+      <td style="word-wrap: break-word;">UTC</td>
+      <td>String</td>
+      <td>The session time zone in database server, e.g. "Asia/Shanghai". 
+          It controls how the TIMESTAMP type in MYSQL converted to STRING.
+          See more https://debezium.io/documentation/reference/1.2/connectors/mysql.html#_temporal_values</td>
+    </tr>
+   <tr>
+      <td><h5>debezium.*</h5></td>
+      <td>optional</td>
+      <td style="word-wrap: break-word;">(none)</td>
+      <td>String</td>
+      <td>Pass-through Debezium's properties to Debezium Embedded Engine which is used to capture data changes from MySQL server.
+          For example: 'debezium.snapshot.mode' = 'never'.
+          See more about the Debezium's MySQL Connector properties: https://debezium.io/documentation/reference/1.2/connectors/mysql.html#mysql-connector-configuration-properties_debezium</td>
+    </tr>
     </tbody>
 </table>
 
@@ -253,6 +271,12 @@ Data Type Mapping
     <tr>
       <td><code>DATETIME [(p)]</code></td>
       <td><code>TIMESTAMP [(p)] [WITHOUT TIMEZONE]</code></td>
+    </tr>
+    <tr>
+      <td><code>TIMESTAMP [(p)]</code></td>
+      <td><code>TIMESTAMP [(p)]</code><br>
+          <code>TIMESTAMP [(p)] WITH LOCAL TIME ZONE</code>
+      </td>
     </tr>
     <tr>
       <td>
