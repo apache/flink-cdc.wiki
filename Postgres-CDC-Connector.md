@@ -149,6 +149,8 @@ Connector Options
     </tbody>
 </table>
 
+Note: `debezium.slot.name` is recommended to set for different tables to avoid the potential `PSQLException: ERROR: replication slot "debezium" is active for PID 974` error. See more [here](https://debezium.io/documentation/reference/1.2/connectors/postgresql.html#postgresql-property-slot-name).
+
 Features
 --------
 
