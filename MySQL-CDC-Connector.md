@@ -107,14 +107,14 @@ Connector Options
       <td>required</td>
       <td style="word-wrap: break-word;">(none)</td>
       <td>String</td>
-      <td>Database name of the MySQL server to monitor.</td>
+      <td>Database name of the MySQL server to monitor. The database-name also supports regular expressions to monitor multiple tables matches the regular expression.</td>
     </tr> 
     <tr>
       <td><h5>table-name</h5></td>
       <td>required</td>
       <td style="word-wrap: break-word;">(none)</td>
       <td>String</td>
-      <td>Table name of the MySQL database to monitor.</td>
+      <td>Table name of the MySQL database to monitor. The table-name also supports regular expressions to monitor multiple tables matches the regular expression.</td>
     </tr>
     <tr>
       <td><h5>port</h5></td>
@@ -299,10 +299,12 @@ Data Type Mapping
 FAQ
 --------
 
-### How to skip snapshot and read from binlog? 
+### How to skip snapshot and only read from binlog? 
 
 This can be controlled by the option `debezium.snapshot.mode`, you can set to:
 - `never`: Specifies that the connect should never use snapshots and that upon first startup with a logical server name the connector should read from the beginning of the binlog; this should be used with care, as it is only valid when the binlog is guaranteed to contain the entire history of the database.
 - `schema_only`: If you don’t need a consistent snapshot of the data but only need them to have the changes since the connector was started, you can use the `schema_only` option, where the connector only snapshots the schemas (not the data).
 
+### How to read a shared database that contains multiple tables, e.g `user_00`, `user_01`, ..., `user_99` ?
 
+The `table-name` option supports regular expressions to monitor multiple tables matches the regular expression. So you can set `table-name` to `user_*` to monitor all the `user_` prefix tables. The same to the `database-name` option.
