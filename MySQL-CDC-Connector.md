@@ -9,6 +9,7 @@
   * [Single Thread Reading](#single-thread-reading)
   * [DataStream Source](#datastream-source)
 * [Data Type Mapping](#data-type-mapping)
+* [FAQ](#faq)
 
 The MySQL CDC connector allows for reading snapshot data and incremental data from MySQL database. This document describes how to setup the MySQL CDC connector to run SQL queries against MySQL databases.
 
