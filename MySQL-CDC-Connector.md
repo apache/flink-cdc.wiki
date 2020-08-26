@@ -294,3 +294,14 @@ Data Type Mapping
     </tr>
     </tbody>
 </table>
+
+FAQ
+--------
+
+### How to skip snapshot and read from binlog? 
+
+This can be controlled by the option `debezium.snapshot.mode`, you can set to:
+- `never`: Specifies that the connect should never use snapshots and that upon first startup with a logical server name the connector should read from the beginning of the binlog; this should be used with care, as it is only valid when the binlog is guaranteed to contain the entire history of the database.
+- `schema_only`: If you don’t need a consistent snapshot of the data but only need them to have the changes since the connector was started, you can use the `schema_only` option, where the connector only snapshots the schemas (not the data).
+
+
