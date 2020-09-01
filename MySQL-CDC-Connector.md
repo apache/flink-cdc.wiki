@@ -307,4 +307,4 @@ This can be controlled by the option `debezium.snapshot.mode`, you can set to:
 
 ### How to read a shared database that contains multiple tables, e.g. user_00, user_01, ..., user_99 ?
 
-The `table-name` option supports regular expressions to monitor multiple tables matches the regular expression. So you can set `table-name` to `user_*` to monitor all the `user_` prefix tables. The same to the `database-name` option.
+The `table-name` option supports regular expressions to monitor multiple tables matches the regular expression. So you can set `table-name` to `user_.*` to monitor all the `user_` prefix tables. The same to the `database-name` option. Note that the shared table should be in the same schema.
