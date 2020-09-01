@@ -2,6 +2,7 @@
 * [Dependencies](#dependencies)
   * [Maven dependency](#maven-dependency)
   * [SQL Client JAR](#sql-client-jar)
+* [Setup MySQL server](#setup-mysql-server)
 * [How to create a MySQL CDC table](#how-to-create-a-mysql-cdc-table)
 * [Connector Options](#connector-options)
 * [Features](#features)
