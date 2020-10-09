@@ -335,3 +335,10 @@ This can be controlled by the option `debezium.snapshot.mode`, you can set to:
 ### How to read a shared database that contains multiple tables, e.g. user_00, user_01, ..., user_99 ?
 
 The `table-name` option supports regular expressions to monitor multiple tables matches the regular expression. So you can set `table-name` to `user_.*` to monitor all the `user_` prefix tables. The same to the `database-name` option. Note that the shared table should be in the same schema.
+
+### ConnectException: Received DML '...' for processing, binlog probably contains events generated with statement or mixed based replication format
+
+If there is above exception, please check `binlog_format` is `ROW`, you can check this by running `show variables like '%binlog_format%'` in MySQL client. Please note that even if the `binlog_format` configuration of your database is `ROW`, this configuration can be changed by other sessions, for example, `SET SESSION binlog_format='MIXED'; SET SESSION tx_isolation='REPEATABLE-READ'; COMMIT;`. Please also make sure there are no other session are changing this configuration. 
+
+
+
