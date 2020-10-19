@@ -1,4 +1,4 @@
-1. 下载 `docker-compose.yml`
+1. Create `docker-compose.yml` file using following contents: 
 
 ```
 version: '2.1'
@@ -63,7 +63,7 @@ services:
       - /var/run/docker.sock:/var/run/docker.sock
 ```
 
-2. 进入 mysql 容器，初始化数据：
+2. Enter mysql's container and initialize data: 
 
 ```
 docker-compose exec mysql mysql -uroot -p123456
@@ -97,7 +97,7 @@ CREATE TABLE orders (
   customer_name VARCHAR(255) NOT NULL,
   price DECIMAL(10, 5) NOT NULL,
   product_id INTEGER NOT NULL,
-  order_status BOOLEAN NOT NULL -- 是否下单
+  order_status BOOLEAN NOT NULL -- Whether order has been placed
 ) AUTO_INCREMENT = 10001;
 
 INSERT INTO orders
@@ -107,7 +107,7 @@ VALUES (default, '2020-07-30 10:08:22', 'Jark', 50.50, 102, false),
 
 ```
 
-3. 进入postgres 容器，初始化数据：
+3. Enter Postgres's container and initialize data:
 
 ```
 docker-compose exec postgres psql -h localhost -U postgres
@@ -133,15 +133,15 @@ VALUES (default,10001,'Beijing','Shanghai',false),
 
 
 
-4. 下载以下 jar 包到 `<FLINK_HOME>/lib/`:
+4. Download following JAR package to `<FLINK_HOME>/lib/`:
 - [flink-sql-connector-elasticsearch7_2.11-1.11.1.jar](https://repo.maven.apache.org/maven2/org/apache/flink/flink-sql-connector-elasticsearch7_2.11/1.11.1/flink-sql-connector-elasticsearch7_2.11-1.11.1.jar)
 - [flink-sql-connector-mysql-cdc-1.0.0.jar](https://repo1.maven.org/maven2/com/alibaba/ververica/flink-sql-connector-mysql-cdc/1.0.0/flink-sql-connector-mysql-cdc-1.0.0.jar)
 - [flink-sql-connector-postgres-cdc-1.0.0.jar](https://repo1.maven.org/maven2/com/alibaba/ververica/flink-sql-connector-postgres-cdc/1.0.0/flink-sql-connector-postgres-cdc-1.0.0.jar)
 
-5. 然后启动 Flink 集群，再启动 SQL CLI.
+5. Launch a Flink cluster，then start a Flink SQL CLI.
 
 ```sql
---FlinkSQL
+-- FlinkSQL
 CREATE TABLE products (
   id INT,
   name STRING,
@@ -217,7 +217,7 @@ LEFT JOIN products AS p ON o.product_id = p.id
 LEFT JOIN shipments AS s ON o.order_id = s.order_id;
 ```
 
-6. 修改 mysql 和 postgres 里面的数据，观察 elasticsearch 里的结果。
+6. Make some changes in MySQL and Postgres, then check the result in Elasticsearch: 
 
 ```sql
 --MySQL
@@ -238,12 +238,12 @@ UPDATE shipments SET is_arrived = true WHERE shipment_id = 1004;
 DELETE FROM orders WHERE order_id = 10004;
 ```
 
-7. Kafka changelog json format
+7. Kafka Changelog JSON format
 
-在 SQL CLI 中：
+Execute following SQL in Flink SQL CLI: 
 
 ```sql
---Flink SQL
+-- Flink SQL
 CREATE TABLE kafka_gmv (
   day_str STRING,
   gmv DECIMAL(10, 5)
@@ -261,16 +261,16 @@ FROM orders
 WHERE order_status = true
 GROUP BY DATE_FORMAT(order_date, 'yyyy-MM-dd');
 
--- 读取 Kafka 的 changelog 数据，观察 materialize 后的结果
+-- Consumer changelog data from Kafka, and check the result of materialized view: 
 SELECT * FROM kafka_gmv;
 ```
-观察 kafka 的输出：
+To consumer records in Kafka using `kafka-console-consumer`:
 
 ```
 docker-compose exec kafka bash -c 'kafka-console-consumer.sh --topic kafka_gmv --bootstrap-server kafka:9094 --from-beginning'
 ```
 
-更新 orders 数据，观察SQL CLI 和 kafka console 的输出
+Update orders data and check the output in Flink SQL CLI and Kafka console consumer: 
 ```sql
 -- MySQL
 UPDATE orders SET order_status = true WHERE order_id = 10001;
