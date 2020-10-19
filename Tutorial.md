@@ -138,10 +138,10 @@ VALUES (default,10001,'Beijing','Shanghai',false),
 - [flink-sql-connector-mysql-cdc-1.0.0.jar](https://repo1.maven.org/maven2/com/alibaba/ververica/flink-sql-connector-mysql-cdc/1.0.0/flink-sql-connector-mysql-cdc-1.0.0.jar)
 - [flink-sql-connector-postgres-cdc-1.0.0.jar](https://repo1.maven.org/maven2/com/alibaba/ververica/flink-sql-connector-postgres-cdc/1.0.0/flink-sql-connector-postgres-cdc-1.0.0.jar)
 
-5. Launch a Flink cluster，then start a Flink SQL CLI.
+5. Launch a Flink cluster, then start a Flink SQL CLI and execute following SQL statements inside: 
 
 ```sql
--- FlinkSQL
+-- Flink SQL
 CREATE TABLE products (
   id INT,
   name STRING,
