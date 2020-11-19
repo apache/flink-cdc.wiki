@@ -3,6 +3,8 @@
   * [Maven dependency](#maven-dependency)
   * [SQL Client JAR](#sql-client-jar)
 * [Setup MySQL server](#setup-mysql-server)
+* [Notes](#notes)
+ * [How MySQL CDC source works](#how-mysql-cdc-source-works)
 * [How to create a MySQL CDC table](#how-to-create-a-mysql-cdc-table)
 * [Connector Options](#connector-options)
 * [Features](#features)
@@ -57,6 +59,40 @@ mysql> FLUSH PRIVILEGES;
 ```
 
 See more about the [permission explanation](https://debezium.io/documentation/reference/1.2/connectors/mysql.html#_permissions_explained).
+
+
+Notes
+----------------
+
+### How MySQL CDC source works
+
+When the MySQL CDC source is started, it grabs a global read lock (`FLUSH TABLES WITH READ LOCK`) that blocks writes by other database. Then it reads current binlog position and the schema of the databases and tables. After that, the global read lock is released. Then it scans the database tables and reads binlog from the previous recorded position. Flink will periodically perform checkpoints to record the binlog position. In case of failover, the job will restart and restore from the checkpointed binlog position. Consequently, it guarantees the exactly once semantic. 
+
+### Grant RELOAD permission for MySQL user
+If the MySQL user is not granted the RELOAD permission, the MySQL CDC source will use table-level locks instead and performs a snapshot with this method. This blocks write for a longer time. 
+
+### The global read lock (FLUSH TABLES WITH READ LOCK)
+The global read lock is hold during reading binlog position and schema. It may takes seconds which is depending on the numbers of tables. The global read lock blocks writes, so it may still affect online business. If you want to skip the read lock, and can tolerate at-least-once semantic, you can add `'debezium.snapshot.locking.mode' = 'none'` option to skip the lock. 
+
+### Set a differnet SERVER ID for each job
+Every MySQL database client for reading binlog should have an unique id, called server id. MySQL server will use this id to maintain network connection and the binlog position. Therefore, if there are lots of clients with different server id connected to the MySQL server, it may lead to a CPU and connection peak on the MySQL server, and affect online business. Besides, if different jobs share a same server id, it may result to reading from wrong binlog position. Therefore, it is recommended to set different server id for each job via the [SQL Hints](https://ci.apache.org/projects/flink/flink-docs-release-1.11/dev/table/sql/hints.html), e.g. `SELECT * FROM source_table /*+ OPTIONS('server-id'='123456') */ ;`. 
+
+### Can't perform checkpoint during scaning database tables
+During scanning tables, since there is no recoverable position, we can't perform checkpoints. In order to not perform checkpoints, MySQL CDC source will keep the checkpoint waiting to timeout. The timemout checkpoint will be recognized as failed checkpoint, by default, this will trigger a failover for the Flink job. So if the database table is large, it is recommended to add following Flink configurations to avoid failover because of the timeout checkpoints:
+
+```
+execution.checkpointing.interval: 10min
+execution.checkpointing.tolerable-failed-checkpoints: 100
+restart-strategy: fixed-delay
+restart-strategy.fixed-delay.attempts: 2147483647
+```
+
+### Setting up MySQL session timeouts
+
+When an initial consistent snapshot is made for large databases, your established connection could timeout while the tables are being read. You can prevent this behavior by configuring interactive_timeout and wait_timeout in your MySQL configuration file.
+- `interactive_timeout`: The number of seconds the server waits for activity on an interactive connection before closing it. See [MySQL documentations](https://dev.mysql.com/doc/refman/8.0/en/server-system-variables.html#sysvar_interactive_timeout).
+- `wait_timeout`: The number of seconds the server waits for activity on a noninteractive connection before closing it. See [MySQL documentations](https://dev.mysql.com/doc/refman/8.0/en/server-system-variables.html#sysvar_wait_timeout).
+
 
 
 How to create a MySQL CDC table
@@ -168,6 +204,22 @@ Connector Options
           It controls how the TIMESTAMP type in MYSQL converted to STRING.
           See more <a href="https://debezium.io/documentation/reference/1.2/connectors/mysql.html#_temporal_values">here</a>.</td>
     </tr>
+    <tr>
+      <td><h5>debezium.min.row.count.to.stream.results</h5></td>
+      <td>optional</td>
+      <td style="word-wrap: break-word;">1000</td>
+      <td>Integer</td>
+      <td>	
+During a snapshot operation, the connector will query each included table to produce a read event for all rows in that table. This parameter determines whether the MySQL connection will pull all results for a table into memory (which is fast but requires large amounts of memory), or whether the results will instead be streamed (can be slower, but will work for very large tables). The value specifies the minimum number of rows a table must contain before the connector will stream results, and defaults to 1,000. Set this parameter to '0' to skip all table size checks and always stream all results during a snapshot.</td>
+    </tr>
+    <tr>
+      <td><h5>debezium.snapshot.fetch.size</h5></td>
+      <td>optional</td>
+      <td style="word-wrap: break-word;">(none)</td>
+      <td>Integer</td>
+      <td>Specifies the maximum number of rows that should be read in one go from each table while taking a snapshot. The connector will read the table contents in multiple batches of this size.</td>
+    </tr>
+
    <tr>
       <td><h5>debezium.*</h5></td>
       <td>optional</td>
