@@ -296,6 +296,7 @@ If timestamp is specified, another config option `scan.startup.timestamp-millis`
 
 If `specific-offset` is specified, other 2 config options `scan.startup.specific-offset.file` and `scan.startup.specific-offset.pos` are required to specify. You can use MySQL SQL command `show binary logs;` to get the binlog file name and `show binlog events in 'mysql-bin.xxxxxx';` to get the binlog position. An example for this can be `'scan.startup.specific-offset.file'='mysql-bin.000021'` and `'scan.startup.specific-offset.pos'='30292'`.
 
+Note: the mechanism of `scan.startup.mode` option relying on Debezium's `snapshot.mode` configuration. So please do not using them together. If you speicifying both `scan.startup.mode` and `debezium.snapshot.mode` options in the table DDL, it may make `scan.startup.mode` doesn't work.
 
 ### Single Thread Reading
 
@@ -438,9 +439,7 @@ FAQ
 
 ### How to skip snapshot and only read from binlog? 
 
-This can be controlled by the option `debezium.snapshot.mode`, you can set to:
-- `never`: Specifies that the connect should never use snapshots and that upon first startup with a logical server name the connector should read from the beginning of the binlog; this should be used with care, as it is only valid when the binlog is guaranteed to contain the entire history of the database.
-- `schema_only`: If you don’t need a consistent snapshot of the data but only need them to have the changes since the connector was started, you can use the `schema_only` option, where the connector only snapshots the schemas (not the data).
+Please see [Startup Reading Position](#startup-reading-position) section.
 
 ### How to read a shared database that contains multiple tables, e.g. user_00, user_01, ..., user_99 ?
 
