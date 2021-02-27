@@ -14,6 +14,7 @@
 * [Connector Options](#connector-options)
 * [Features](#features)
   * [Exactly-Once Processing](#exactly-once-processing)
+  * [Startup Reading Position](#startup-reading-position)
   * [Single Thread Reading](#single-thread-reading)
   * [DataStream Source](#datastream-source)
 * [Data Type Mapping](#data-type-mapping)
@@ -210,7 +211,7 @@ Connector Options
       <td>String</td>
       <td>Optional startup mode for MySQL CDC consumer, valid enumerations are "initial", 
            "earliest-offset", "latest-offset", "timestamp", or "specific-offset". 
-           Please see <a href="startup-reading-position">Startup Reading Position</a>section for more detailed information.</td>
+           Please see <a href="#startup-reading-position">Startup Reading Position</a>section for more detailed information.</td>
     </tr> 
     <tr>
       <td><h5>scan.startup.timestamp-millis</h5></td>
@@ -278,6 +279,23 @@ Features
 ### Exactly-Once Processing
 
 The MySQL CDC connector is a Flink Source connector which will read database snapshot first and then continues to read binlogs with **exactly-once processing** even failures happen. Please read [How the connector performs database snapshot](https://debezium.io/documentation/reference/1.2/connectors/mysql.html#how-the-mysql-connector-performs-database-snapshots_debezium). 
+
+### Startup Reading Position
+
+The config option `scan.startup.mode` specifies the startup mode for MySQL CDC consumer. The valid enumerations are:
+
+- `initial` (default): Performs an initial snapshot on the monitored database tables upon first startup, and continue to read the latest binlog.
+- `earliest-offset`: Never to perform snapshot on the monitored database tables upon first startup, just read from the beginning of the binlog. This should be used with care, as it is only valid when the binlog is guaranteed to contain the entire history of the database.start from the earliest offset possible.
+- `latest-offset`: Never to perform snapshot on the monitored database tables upon first startup, just read from
+the end of the binlog which means only have the changes since the connector was started.
+- `timestamp`: Never to perform snapshot on the monitored database tables upon first startup, and directly
+read binlog from the specified timestamp. The consumer will traverse the binlog from the beginning and ignore change events whose timestamp is smaller than the specified timestamp.
+- `specific-offset`: Never to perform snapshot on the monitored database tables upon first startup, and directly read binlog from the specified offset.
+
+If timestamp is specified, another config option `scan.startup.timestamp-millis` is required to specify a specific startup timestamp in milliseconds since January 1, 1970 00:00:00.000 GMT.
+
+If `specific-offset` is specified, other 2 config options `scan.startup.specific-offset.file` and `scan.startup.specific-offset.pos` are required to specify. You can use MySQL SQL command `show binary logs;` to get the binlog file name and `show binlog events in 'mysql-bin.xxxxxx';` to get the binlog position. An example for this can be `'scan.startup.specific-offset.file'='mysql-bin.000021'` and `'scan.startup.specific-offset.pos'='30292'`.
+
 
 ### Single Thread Reading
 
