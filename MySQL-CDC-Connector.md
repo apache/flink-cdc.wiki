@@ -204,6 +204,38 @@ Connector Options
           By default, a random number is generated between 5400 and 6400, though we recommend setting an explicit value.</td>
     </tr> 
     <tr>
+      <td><h5>scan.startup.mode</h5></td>
+      <td>optional</td>
+      <td style="word-wrap: break-word;">initial</td>
+      <td>String</td>
+      <td>Optional startup mode for MySQL CDC consumer, valid enumerations are "initial", 
+           "earliest-offset", "latest-offset", "timestamp", or "specific-offset". 
+           Please see <a href="startup-reading-position">Startup Reading Position</a>section for more detailed information.</td>
+    </tr> 
+    <tr>
+      <td><h5>scan.startup.timestamp-millis</h5></td>
+      <td>optional</td>
+      <td style="word-wrap: break-word;">(none)</td>
+      <td>Long</td>
+      <td>Start from the specified epoch timestamp (milliseconds) used in case of 'timestamp' startup mode.</td>
+    </tr> 
+    <tr>
+      <td><h5>scan.startup.specific-offset.file</h5></td>
+      <td>optional</td>
+      <td style="word-wrap: break-word;">(none)</td>
+      <td>String</td>
+      <td>Specify the binlog file name in case of "specific-offset" startup mode. 
+          Should be used with 'scan.startup.specific-offset.pos' together.</td>
+    </tr> 
+    <tr>
+      <td><h5>scan.startup.specific-offset.pos</h5></td>
+      <td>optional</td>
+      <td style="word-wrap: break-word;">(none)</td>
+      <td>Integer</td>
+      <td>Specify the binlog position in the binlog file in case of "specific-offset" startup mode. 
+          Should be used with 'scan.startup.specific-offset.file' together.</td>
+    </tr> 
+    <tr>
       <td><h5>server-time-zone</h5></td>
       <td>optional</td>
       <td style="word-wrap: break-word;">UTC</td>
