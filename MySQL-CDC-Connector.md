@@ -296,7 +296,7 @@ If timestamp is specified, another config option `scan.startup.timestamp-millis`
 
 If `specific-offset` is specified, other 2 config options `scan.startup.specific-offset.file` and `scan.startup.specific-offset.pos` are required to specify. You can use MySQL SQL command `show binary logs;` to get the binlog file name and `show binlog events in 'mysql-bin.xxxxxx';` to get the binlog position. An example for this can be `'scan.startup.specific-offset.file'='mysql-bin.000021'` and `'scan.startup.specific-offset.pos'='30292'`.
 
-Note: the mechanism of `scan.startup.mode` option relying on Debezium's `snapshot.mode` configuration. So please do not using them together. If you speicifying both `scan.startup.mode` and `debezium.snapshot.mode` options in the table DDL, it may make `scan.startup.mode` doesn't work.
+_Note: the mechanism of `scan.startup.mode` option relying on Debezium's `snapshot.mode` configuration. So please do not using them together. If you speicifying both `scan.startup.mode` and `debezium.snapshot.mode` options in the table DDL, it may make `scan.startup.mode` doesn't work._
 
 ### Single Thread Reading
 
