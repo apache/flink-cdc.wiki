@@ -210,7 +210,7 @@ Connector Options
       <td style="word-wrap: break-word;">initial</td>
       <td>String</td>
       <td>Optional startup mode for MySQL CDC consumer, valid enumerations are "initial", 
-           "earliest-offset", "latest-offset", "timestamp", or "specific-offset". 
+           "latest-offset", "timestamp", or "specific-offset". 
            Please see <a href="#startup-reading-position">Startup Reading Position</a>section for more detailed information.</td>
     </tr> 
     <tr>
@@ -285,7 +285,6 @@ The MySQL CDC connector is a Flink Source connector which will read database sna
 The config option `scan.startup.mode` specifies the startup mode for MySQL CDC consumer. The valid enumerations are:
 
 - `initial` (default): Performs an initial snapshot on the monitored database tables upon first startup, and continue to read the latest binlog.
-- `earliest-offset`: Never to perform snapshot on the monitored database tables upon first startup, just read from the beginning of the binlog. This should be used with care, as it is only valid when the binlog is guaranteed to contain the entire history of the database.start from the earliest offset possible.
 - `latest-offset`: Never to perform snapshot on the monitored database tables upon first startup, just read from
 the end of the binlog which means only have the changes since the connector was started.
 - `timestamp`: Never to perform snapshot on the monitored database tables upon first startup, and directly
