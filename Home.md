@@ -12,6 +12,15 @@ The Flink CDC Connectors integrates Debezium as the engine to capture data chang
 | --- | --- | --- |
 | <a href="https://github.com/ververica/flink-cdc-connectors/wiki/Changelog-JSON-Format">Changelog Json</a> | <a href="https://ci.apache.org/projects/flink/flink-docs-release-1.11/dev/table/connectors/kafka.html">Apache Kafka</a> | 1.11+ |
 
+The version mapping between Flink CDC connectors and Flink.
+| Flink CDC Connector Version | Flink Version |
+| --- | --- |
+|1.0.0 | 1.11.* |
+|1.1.0 | 1.11.* |
+|1.2.0 | 1.12.* |
+|1.3.0 | 1.12.* |
+|1.4.0 | 1.13.* |
+
 ## Features
 
 1. Supports reading database snapshot and continues to read binlogs with **exactly-once processing** even failures happen.
