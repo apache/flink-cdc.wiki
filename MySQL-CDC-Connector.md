@@ -209,32 +209,9 @@ Connector Options
       <td>optional</td>
       <td style="word-wrap: break-word;">initial</td>
       <td>String</td>
-      <td>Optional startup mode for MySQL CDC consumer, valid enumerations are "initial", 
-           "latest-offset", "timestamp", or "specific-offset". 
+      <td>Optional startup mode for MySQL CDC consumer, valid enumerations are "initial"
+           and "latest-offset". 
            Please see <a href="#startup-reading-position">Startup Reading Position</a>section for more detailed information.</td>
-    </tr> 
-    <tr>
-      <td><h5>scan.startup.timestamp-millis</h5></td>
-      <td>optional</td>
-      <td style="word-wrap: break-word;">(none)</td>
-      <td>Long</td>
-      <td>Start from the specified epoch timestamp (milliseconds) used in case of 'timestamp' startup mode.</td>
-    </tr> 
-    <tr>
-      <td><h5>scan.startup.specific-offset.file</h5></td>
-      <td>optional</td>
-      <td style="word-wrap: break-word;">(none)</td>
-      <td>String</td>
-      <td>Specify the binlog file name in case of "specific-offset" startup mode. 
-          Should be used with 'scan.startup.specific-offset.pos' together.</td>
-    </tr> 
-    <tr>
-      <td><h5>scan.startup.specific-offset.pos</h5></td>
-      <td>optional</td>
-      <td style="word-wrap: break-word;">(none)</td>
-      <td>Integer</td>
-      <td>Specify the binlog position in the binlog file in case of "specific-offset" startup mode. 
-          Should be used with 'scan.startup.specific-offset.file' together.</td>
     </tr> 
     <tr>
       <td><h5>server-time-zone</h5></td>
@@ -287,13 +264,6 @@ The config option `scan.startup.mode` specifies the startup mode for MySQL CDC c
 - `initial` (default): Performs an initial snapshot on the monitored database tables upon first startup, and continue to read the latest binlog.
 - `latest-offset`: Never to perform snapshot on the monitored database tables upon first startup, just read from
 the end of the binlog which means only have the changes since the connector was started.
-- `timestamp`: Never to perform snapshot on the monitored database tables upon first startup, and directly
-read binlog from the specified timestamp. The consumer will traverse the binlog from the beginning and ignore change events whose timestamp is smaller than the specified timestamp.
-- `specific-offset`: Never to perform snapshot on the monitored database tables upon first startup, and directly read binlog from the specified offset.
-
-If timestamp is specified, another config option `scan.startup.timestamp-millis` is required to specify a specific startup timestamp in milliseconds since January 1, 1970 00:00:00.000 GMT.
-
-If `specific-offset` is specified, other 2 config options `scan.startup.specific-offset.file` and `scan.startup.specific-offset.pos` are required to specify. You can use MySQL SQL command `show binary logs;` to get the binlog file name and `show binlog events in 'mysql-bin.xxxxxx';` to get the binlog position. An example for this can be `'scan.startup.specific-offset.file'='mysql-bin.000021'` and `'scan.startup.specific-offset.pos'='30292'`.
 
 _Note: the mechanism of `scan.startup.mode` option relying on Debezium's `snapshot.mode` configuration. So please do not using them together. If you speicifying both `scan.startup.mode` and `debezium.snapshot.mode` options in the table DDL, it may make `scan.startup.mode` doesn't work._
 
