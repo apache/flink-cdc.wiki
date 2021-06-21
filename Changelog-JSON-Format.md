@@ -55,7 +55,7 @@ create table day_uv (
     'topic' = 'day_uv',
     'scan.startup.mode' = 'earliest-offset',  -- reading from the beginning
     'properties.bootstrap.servers' = 'localhost:9092',  -- kafka broker address
-    'format' = 'changelog-json'  -- the data format is json
+    'format' = 'changelog-json'  -- the data format is changelog-json
 );
 
 -- write the UV results into kafka using changelog-json format
