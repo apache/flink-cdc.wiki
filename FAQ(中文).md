@@ -153,7 +153,7 @@ select pg_terminate_backend(162564); select pg_drop_replication_slot('rep_slot')
 ```
 - pg source with 参数中添加 `'debezium.slot.drop.on.stop' = 'true'`，在作业停止后自动清理 slot
 
-### Q5: 作业有脏数据， Replication slot "xxxx" is active， 可以过滤吗？
+### Q5: 作业有脏数据，比如非法的日期，有参数可以配置可以过滤吗？
 可以的，可以在 Flink CDC 表的with 参数里 加下 'debezium.event.deserialization.failure.handling.mode'='warn' 参数，跳过脏数据，将脏数据打印到WARN日志里。
 也可以配置  'debezium.event.deserialization.failure.handling.mode'='ignore'， 直接跳过脏数据，不打印脏数据到日志。 
 
