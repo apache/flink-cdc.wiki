@@ -1,18 +1,18 @@
 ## 通用 FAQ
 ### Q1:  有快速上手文档吗？有快速上手demo吗?
 有的，直接看官网文档：[https://ververica.github.io/flink-cdc-connectors/release-2.1/content/%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B/index.html](https://ververica.github.io/flink-cdc-connectors/release-2.1/content/%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B/index.html)​
-看文档时，大家可以看已经 **release** 过的版本，**不要看 master 的文档**。master 分支上的文档和 master 代码对应，都是处于开发状态的，暂未发布的。
+ 看文档时，大家可以看已经 **release** 过的版本，**不要看 master 的文档**。master 分支上的文档和 master 代码对应，都是处于开发状态的，暂未发布的。
 ​
 
-### Q2:  为啥没法下载 flink-sql-connector-mysql-cdc-2.2-SNAPSHOT.jar ，maven 仓库不能没有 SNAPSHOT 依赖？
-和通用 maven 项目类似，xxx-SNAPSHOT 版本都是对应开发分支的代码，需要用户自己下载源码并编译对应的jar， 用户应该使用已经 release 过的版本，比如 flink-sql-connector-mysql-cdc-2.1.0.jar，release过的版本maven中心仓库才会有。
+### Q2:  为啥没法下载 flink-sql-connector-mysql-cdc-2.2-SNAPSHOT.jar ，maven 仓库为啥没有 SNAPSHOT 依赖？
+和通用 maven 项目类似，xxx-SNAPSHOT 版本都是对应开发分支的代码，需要用户自己下载源码并编译对应的jar， 用户应该使用已经 release 过的版本，比如 flink-sql-connector-mysql-cdc-2.1.0.jar，release 过的版本maven中心仓库才会有。
 
 ### Q3:  什么时候使用 flink-sql-connector-xxx.jar，什么时候使用 flink-connector-xxx.jar，两者有啥区别?
-flink cdc 项目中各个connector的依赖管理和Flink 项目中 connector 保持一致。flink-sql-connector-xx 则是胖包，除了connector的代码外，还把 connector 依赖的所有三方包 shade 后打入，提供给 SQL 作业使用，用户只需要在 lib目录下添加该胖包即可。flink-connector-xx 只有该 connector 的代码，不包含其所需的依赖，提供 datastream 作业使用，用户需要自己管理所需的三方包依赖，有冲突的依赖需要自己处理。
+Flink CDC 项目中各个connector的依赖管理和Flink 项目中 connector 保持一致。flink-sql-connector-xx 是胖包，除了connector的代码外，还把 connector 依赖的所有三方包 shade 后打入，提供给 SQL 作业使用，用户只需要在 lib目录下添加该胖包即可。flink-connector-xx 只有该 connector 的代码，不包含其所需的依赖，提供 datastream 作业使用，用户需要自己管理所需的三方包依赖，有冲突的依赖需要自己处理。
 
 ## MySQL CDC FAQ
 ### Q1:  使用CDC 2.x版本，只能读取全量数据，无法读取增量（binlog） 数据，怎么回事？
-CDC 2.0 支持了无锁算法，支持并发读取，为了保证全量数据 + 增量数据的顺序性，依赖Flink 的 checkpoint机制，所以作业需要配置checkpoint。 
+CDC 2.0 支持了无锁算法，支持并发读取，为了保证全量数据 + 增量数据的顺序性，依赖Flink 的 checkpoint机制，所以作业需要配置 checkpoint。 
 SQL 作业中配置方式：
 ```sql
 Flink SQL> SET 'execution.checkpointing.interval' = '3s';    
