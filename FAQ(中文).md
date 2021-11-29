@@ -11,6 +11,10 @@
 ### Q3:  什么时候使用 flink-sql-connector-xxx.jar，什么时候使用 flink-connector-xxx.jar，两者有啥区别?
 Flink CDC 项目中各个connector的依赖管理和Flink 项目中 connector 保持一致。flink-sql-connector-xx 是胖包，除了connector的代码外，还把 connector 依赖的所有三方包 shade 后打入，提供给 SQL 作业使用，用户只需要在 lib目录下添加该胖包即可。flink-connector-xx 只有该 connector 的代码，不包含其所需的依赖，提供 datastream 作业使用，用户需要自己管理所需的三方包依赖，有冲突的依赖需要自己做 exclude, shade 处理。
 
+### Q4: 为啥把包名从 `com.alibaba.ververica` 改成 `com.ververica`? 为啥 maven 仓库里找不到 2.x 版本？
+Flink CDC 项目 从 2.0.0 版本将 group id 从`com.alibaba.ververica` 改成 `com.ververica`，这是为了让项目更加社区中立，让各个公司的开发者共建时更方便。所以在maven仓库找 2.x 的包时，路径是 `/com/ververica`。
+ 
+
 ## MySQL CDC FAQ
 ### Q1:  使用CDC 2.x版本，只能读取全量数据，无法读取增量（binlog） 数据，怎么回事？
 CDC 2.0 支持了无锁算法，支持并发读取，为了保证全量数据 + 增量数据的顺序性，依赖Flink 的 checkpoint机制，所以作业需要配置 checkpoint。 
@@ -172,9 +176,11 @@ MongoDB CDC 全量读取阶段是不做checkpoint的，直到全量阶段读取�
 ### Q1: Oracle CDC 的归档日志增长很快，且读取 log 慢？
 可以使用在线挖掘的模式，不写入数据字典到 redo log 中，但是这样无法处理 DDL 语句。
 生产环境默认策略读取 log 较慢，且默认策略会写入数据字典信息到 redo log 中导致日志量增加较多，可以添加如下 debezium 的配置项。
-'log.mining.strategy' = 'online_catalog'
-'log.mining.continuous.mine' = 'true'
-如果使用 SQL 的方式，则需要在配置项中加上前缀 'debezium.'
+'log.mining.strategy' = 'online_catalog','log.mining.continuous.mine' = 'true'。如果使用 SQL 的方式，则需要在配置项中加上前缀 'debezium.',即：
+```
+'debezium.log.mining.strategy' = 'online_catalog',
+'debezium.log.mining.continuous.mine' = 'true'
+```
 
 ### Q2:  作业报错 Caused by: io.debezium.DebeziumException: Supplemental logging not configured for table xxx.  Use command: ALTER TABLE xxx ADD SUPPLEMENTAL LOG DATA (ALL) COLUMNS， 怎么办呢？
 对于 oracle11 版本，debezium 会默认把 tableIdCaseInsensitive 设置为true, 导致表名被更新为小写，因此在oracle中查询不到 这个表补全日志设置，导致误报这个Supplemental logging not configured for table 错误”。
