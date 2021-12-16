@@ -87,7 +87,7 @@ CDC 2.1 版本提供了 DataStream API： MysqlSource， 用户可以配置 incl
 ```
 
 ### Q7:  MySQL 整库同步怎么做, Flink CDC 支持吗？
-Flink CDC 支持的，Q5 中 提供的 DataStream API 已经可以让用户获取 DDL 变更事件和数据变更事件，用户需要在此基础上，根据自己的业务逻辑和下游存储进行 DataStream 作业开发。
+Flink CDC 支持的，Q6 中 提供的 DataStream API 已经可以让用户获取 DDL 变更事件和数据变更事件，用户需要在此基础上，根据自己的业务逻辑和下游存储进行 DataStream 作业开发。
 
 ### Q8:  同一个实例下，某个库的表无法同步增量数据，其他库都可以，这是为啥？
 
