@@ -134,6 +134,9 @@ mysql> set global thread_pool_idle_timeout = 120;
 ​
 ### Q14: 作业报错 The slave is connecting using CHANGE MASTER TO MASTER_AUTO_POSITION = 1, but the master has purged binary logs containing GTIDs that the slave requires.  怎么办呢 ? 
 出现这个问题的原因是的作业全量阶段读取太慢，在全量阶段读完后，之前记录的全量阶段开始时的 gtid 位点已经被 mysql 清理掉了。这种可以增大 mysql 服务器上 binlog 文件的保存时间，也可以调大 source 的并发，让全量阶段读取更快。
+
+### Q15: 在 DataStream API中构建MySQL CDC源时如何配置tableList选项？
+tableList选项要求表名使用数据库名，而不是DataStream API中的表名。对于MySQL CDC源代码，tableList选项值应该类似于‘my_db.my_table’。
 ​
 
 ## Postgres CDC FAQ
@@ -161,6 +164,9 @@ select pg_terminate_backend(162564); select pg_drop_replication_slot('rep_slot')
 ### Q5: 作业有脏数据，比如非法的日期，有参数可以配置可以过滤吗？
 可以的，可以在 Flink CDC 表的with 参数里 加下 'debezium.event.deserialization.failure.handling.mode'='warn' 参数，跳过脏数据，将脏数据打印到WARN日志里。
 也可以配置  'debezium.event.deserialization.failure.handling.mode'='ignore'， 直接跳过脏数据，不打印脏数据到日志。 
+
+### Q6: 在DataStream API中构建Postgres CDC源时如何配置tableList选项？
+tableList选项要求表名使用架构名，而不是DataStream API中的表名。对于Postgres CDC source，tableList选项值应为‘my_schema.my_table’。
 
 ## MongoDB CDC FAQ
 ### Q1: MongoDB CDC 支持 全量+增量读 和 只读增量吗？
