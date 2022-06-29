@@ -1,5 +1,10 @@
 ## Flink CDC 文章资料
 
+### 《StarRocks X Flink CDC，打造端到端实时链路》 
+by 王天宜(StarRocks 解决方案架构师) 周康(阿里云开源大数据OLAP团队)  
+文章：https://developer.aliyun.com/article/936809 
+日期：2022年05月 
+
 
 ### 《Flink CDC 2.2 正式发布，新增四种数据源，支持动态加表，提供增量快照框架》
 by 雪尽
