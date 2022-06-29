@@ -1,6 +1,7 @@
 ## Flink CDC 文章资料
 
-###《Flink CDC 2.2 正式发布，新增四种数据源，支持动态加表，提供增量快照框架》
+
+### 《Flink CDC 2.2 正式发布，新增四种数据源，支持动态加表，提供增量快照框架》
 by 雪尽
 文章：https://mp.weixin.qq.com/s/oLezzfC6LFENwO--BJpelQ
 日期：2022年03月
