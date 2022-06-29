@@ -1,7 +1,17 @@
 ## Flink CDC 文章资料
 
+### 《B站增量数据湖探索与实践》
+by 实时团队 哔哩哔哩技术
+文章：https://mp.weixin.qq.com/s/pjZAjgHF-HdZNjr7LfY9JA
+日期：2022年06月
+
+### 《Apache Doris 整合 Iceberg+Flink CDC 构建实时湖仓一体的联邦查询分析架构》
+by 张家锋 SelectDB
+文章：https://mp.weixin.qq.com/s/VnqlJ763nGWyOe1FJ8gt2g
+日期：2022年06月
+
 ### 《StarRocks X Flink CDC，打造端到端实时链路》 
-by 王天宜(StarRocks 解决方案架构师) 周康(阿里云开源大数据OLAP团队)  
+by 王天宜(StarRocks 解决方案架构师) 周康(阿里云开源大数据OLAP团队) 
 文章：https://developer.aliyun.com/article/936809 
 日期：2022年05月 
 
