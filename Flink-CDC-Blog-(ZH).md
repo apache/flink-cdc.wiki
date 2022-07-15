@@ -1,5 +1,11 @@
 ## Flink CDC 文章资料
 
+### 《Demo: 三行 SQL 实现单品实时累计排行榜》
+by 雪尽
+文章：https://github.com/ververica/flink-cdc-connectors/discussions/1378
+日期：2022年07月
+
+
 ### 《B站增量数据湖探索与实践》
 by 实时团队 哔哩哔哩技术
 文章：https://mp.weixin.qq.com/s/pjZAjgHF-HdZNjr7LfY9JA
