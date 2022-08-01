@@ -1,5 +1,11 @@
 ## Flink CDC 文章资料
 
+
+### 《基于Apache Hudi的多库多表实时入湖最佳实践》
+by 潘超
+文章：https://mp.weixin.qq.com/s/1WkzdrAH4MB5XS1Dp6FivA
+日期：2022年8月
+
 ### 《Demo: 三行 SQL 实现单品实时累计排行榜》
 by 雪尽
 文章：https://github.com/ververica/flink-cdc-connectors/discussions/1378
