@@ -1,5 +1,10 @@
 ## Flink CDC 文章资料
 
+### 《三步玩转：如何通过Flink OceanBase CDC连接器快速查询数据》
+by  Amber 宝宝
+文章：https://mp.weixin.qq.com/s/-OhnksTqhjwr_LzriXEhmQ
+日期：2022年10月
+
 
 ### 《基于Apache Hudi的多库多表实时入湖最佳实践》
 by 潘超
