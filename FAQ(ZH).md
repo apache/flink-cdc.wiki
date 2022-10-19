@@ -15,6 +15,22 @@ Flink CDC 项目中各个connector的依赖管理和Flink 项目中 connector �
 Flink CDC 项目 从 2.0.0 版本将 group id 从`com.alibaba.ververica` 改成 `com.ververica`，这是为了让项目更加社区中立，让各个公司的开发者共建时更方便。所以在maven仓库找 2.x 的包时，路径是 `/com/ververica`。
  
 
+### Q5: DataStream API 使用JsonDebeziumDeserializationSchema反序列化器时，数值类型显示是一堆字符串，怎么办呢？这是Debezium在解析数值类型时有不同的转换，可以参考：https://debezium.io/documentation/reference/stable/connectors/mysql.html，Flink CDC 代码配置转换方式如下：
+
+```java
+Properties properties = new Properties();
+....
+properties.setProperty("bigint.unsigned.handling.mode","long");
+properties.setProperty("decimal.handling.mode","double");
+
+MySqlSource.<String>builder()
+                    .hostname(config.getHostname())
+                    ....
+                    .debeziumProperties(properties);
+
+```
+
+
 ## MySQL CDC FAQ
 ### Q1:  使用CDC 2.x版本，只能读取全量数据，无法读取增量（binlog） 数据，怎么回事？
 CDC 2.0 支持了无锁算法，支持并发读取，为了保证全量数据 + 增量数据的顺序性，依赖Flink 的 checkpoint机制，所以作业需要配置 checkpoint。 
