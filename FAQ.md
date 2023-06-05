@@ -169,6 +169,18 @@ mysql> set global slave_net_timeout = 120;
 mysql> set global thread_pool_idle_timeout = 120;
 ```
 
+Or try to use the flink configuration as follows.
+
+```
+execution.checkpointing.interval=10min
+execution.checkpointing.tolerable-failed-checkpoints=100
+restart-strategy=fixed-delay
+restart-strategy.fixed-delay.attempts=2147483647
+restart-strategy.fixed-delay.delay= 30s
+```
+
+If there is bad back pressure in the job, this problem may happen too. Then you need to handle the back pressure in the job first.
+
 ### Q14: The job reports an error The slave is connecting using CHANGE MASTER TO MASTER_AUTO_POSITION = 1, but the master has purged binary logs containing GTIDs that the slave requires,What should I do?
 
 The reason for this problem is that the reading of the full volume phase of the job is too slow. After reading the full volume phase, the previously recorded gtid site at the beginning of the full volume phase has been cleared by mysql. This can increase the save time of binlog files on the MySQL server, or increase the concurrency of source to make the full volume phase read faster.
