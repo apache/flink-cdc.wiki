@@ -11,7 +11,7 @@ by 龚中强
 日期：2023/5/21
 
 ### Flink CDC & MongoDB 联合实时数仓的探索实践
-作者：孙家宝
+by 孙家宝
 文章：https://flink-forward.org.cn/
 日期：日期：2022/11/26
 
