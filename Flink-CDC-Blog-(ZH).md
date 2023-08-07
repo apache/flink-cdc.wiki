@@ -1,5 +1,40 @@
 ## Flink CDC 文章资料
 
+### 使用 Apache Flink 在 Amazon EMR 上构建统一数据湖
+by AWS Team
+文章：https://aws.amazon.com/cn/blogs/china/build-a-unified-data-lake-with-apache-flink-on-amazon-emr/
+日期：2023/6/15
+
+### Flink CDC 在大健云仓的实践
+by 龚中强
+文章：https://cn.pingcap.com/article/post/6114.html
+日期：2023/5/21
+
+### Flink CDC & MongoDB 联合实时数仓的探索实践
+作者：孙家宝
+文章：https://flink-forward.org.cn/
+日期：日期：2022/11/26
+
+### Flink CDC 在京东的探索与实践
+by 韩飞
+文章：https://xie.infoq.cn/article/dfa1210561f645e692243012c
+日期：2022/11/26
+
+### 顺丰基于 Flink CDC + Hudi 推进实时业务落地
+作者：唐尚文
+文章：https://xie.infoq.cn/article/1896725659c28678f5697dfdf
+日期：2022/11/26
+
+### Flink CDC 在易车的应用实践
+by 王林红
+文章：https://www.jianshu.com/p/16d81d765bf9
+日期：2022/11/26
+
+### 基于 Flink CDC 的现代数据栈实践
+by 雪尽 & 阮航
+文章：https://xie.infoq.cn/article/1156c72c76eb80c2b7ddc1e00
+日期：2022/11/26
+
 ### 《三步玩转：如何通过Flink OceanBase CDC连接器快速查询数据》
 by  Amber 宝宝
 文章：https://mp.weixin.qq.com/s/-OhnksTqhjwr_LzriXEhmQ
