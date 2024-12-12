@@ -4,7 +4,7 @@
 By Robin Moffatt - December 11, 2024
 
 ### [[SPIKE] Learn and document how to use Flink-CDC from MediaWiki MariaDB locally](https://phabricator.wikimedia.org/T373144)
-By Ottomata August 22, 2024
+By Ottomata - August 22, 2024
 
 ### [Flink CDC 3.0｜ A Next-generation Real-time Data Integration Framework](https://www.alibabacloud.com/blog/flink-cdc-3-0%EF%BD%9C-a-next-generation-real-time-data-integration-framework_601223)
 By Apache Flink Community - May 30, 2024
