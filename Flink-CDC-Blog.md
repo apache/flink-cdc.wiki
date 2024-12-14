@@ -6,8 +6,15 @@ By Robin Moffatt - December 11, 2024
 ### [[SPIKE] Learn and document how to use Flink-CDC from MediaWiki MariaDB locally](https://phabricator.wikimedia.org/T373144)
 By Ottomata - August 22, 2024
 
+### [Analysis of Alibaba Cloud Realtime Compute for Apache Flink: Deep Exploration into MongoDB Schema Inference](https://www.alibabacloud.com/blog/analysis-of-alibaba-cloud-realtime-compute-for-apache-flink-deep-exploration-into-mongodb-schema-inference_601075?spm=a2c65.11461471.0.0.772447936FE5yb)
+By Guiyuan - April 24, 2024
+
+
 ### [Flink CDC 3.0｜ A Next-generation Real-time Data Integration Framework](https://www.alibabacloud.com/blog/flink-cdc-3-0%EF%BD%9C-a-next-generation-real-time-data-integration-framework_601223)
-By Apache Flink Community - May 30, 2024
+By Leonard Xu & Qingsheng Ren - May 30, 2024
+
+### [The Next Step of Flink CDC](https://www.alibabacloud.com/blog/the-next-step-of-flink-cdc_601210?spm=a2c65.11461471.0.0.7c86638f2MhJw2)
+By Jark Wu - May 28, 2024 
 
 ### [Lakehouse: AnalyticDB for MySQL Ingests Data from Multiple Tables to Data Lakes with Flink CDC + Hudi](https://www.alibabacloud.com/blog/lakehouse-analyticdb-for-mysql-ingests-data-from-multiple-tables-to-data-lakes-with-flink-cdc-%2B-hudi_600892?spm=a2c65.11461447.0.0.1d653429LZ8gLl ) 
 By ApsaraDB - February 29, 2024 
@@ -27,7 +34,10 @@ By Alibaba EMR - January 10, 2023
 ### [Use Flink Hudi to Build a Streaming Data Lake Platform](https://www.alibabacloud.com/blog/use-flink-hudi-to-build-a-streaming-data-lake-platform_599240)
 by Apache Flink Community China - August 12, 2022
 
-### [Flink CDC Series – Part 1: How Flink CDC Simplifies Real-Time Data Ingestion](https://www.alibabacloud.com/blog/flink-cdc-series-part-1-how-flink-cdc-simplifies-real-time-data-ingestion_598910)
+### [Implement Real-Time Writing of MySQL Data to Apache Doris](https://www.alibabacloud.com/blog/flink-cdc-series-part-5-implement-real-time-writing-of-mysql-data-to-apache-doris_598972?spm=a2c65.11461447.0.0.7e818fc27V2s5h)
+By Apache Flink Community - June 2, 2022
+
+### [How Flink CDC Simplifies Real-Time Data Ingestion](https://www.alibabacloud.com/blog/flink-cdc-series-part-1-how-flink-cdc-simplifies-real-time-data-ingestion_598910)
 By Alibaba Cloud -  May 18, 2022
 
 
