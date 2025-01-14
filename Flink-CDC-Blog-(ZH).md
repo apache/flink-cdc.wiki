@@ -1,5 +1,10 @@
 ## Flink CDC 文章资料
 
+### Exploring Flink CDC
+by Robin Moffatt@Decodable & 雪尽@阿里云 （译）
+文章：https://mp.weixin.qq.com/s/ZLHm0yPSAxWC3AfTaOTgjA
+日期：2024/12/31
+
 ### 使用 Apache Flink 在 Amazon EMR 上构建统一数据湖
 by AWS Team
 文章：https://aws.amazon.com/cn/blogs/china/build-a-unified-data-lake-with-apache-flink-on-amazon-emr/
