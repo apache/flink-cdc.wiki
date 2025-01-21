@@ -1,5 +1,15 @@
 ## Flink CDC 文章资料
 
+### Flink CDC 3.3.0 发布公告
+by 千浪@阿里云 
+文章：https://mp.weixin.qq.com/s/ZLHm0yPSAxWC3AfTaOTgjA
+日期：2025/01/21
+
+### Flink CDC 在阿里云实时计算Flink版的云上实践
+by 阮航@阿里云 
+文章：https://mp.weixin.qq.com/s/cB-B_lDBOetpDSr24clYkg
+日期：2025/01/14
+
 ### Exploring Flink CDC
 by Robin Moffatt@Decodable & 雪尽@阿里云 （译）
 文章：https://mp.weixin.qq.com/s/ZLHm0yPSAxWC3AfTaOTgjA
