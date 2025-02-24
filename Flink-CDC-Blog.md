@@ -1,5 +1,9 @@
 ## Flink CDC Blog
 
+### [Deep Dive into Apache Iceberg with Flink CDC](https://tech.kakao.com/posts/668)
+By SeungMin Lee@Kakao - Feb 22, 2025
+
+
 ### [Journey with Apache Flink & Flink CDC](https://tech.kakao.com/posts/681)
 By SeungMin Lee@Kakao - Jan 09, 2025
 
