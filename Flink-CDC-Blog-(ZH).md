@@ -1,5 +1,11 @@
 ## Flink CDC 文章资料
 
+### Flink CDC 3.4 发布, 优化高频 DDL 处理，支持 Batch 模式，新增 Iceberg 支持
+by 困溺 & 雪尽 
+文章：https://mp.weixin.qq.com/s/ZckuVv_MPyjMbnyI9rxfBQ
+日期：2025/05/20
+
+
 ### Flink CDC 3.3.0 发布公告
 by 千浪@阿里云 
 文章：https://mp.weixin.qq.com/s/ZLHm0yPSAxWC3AfTaOTgjA
