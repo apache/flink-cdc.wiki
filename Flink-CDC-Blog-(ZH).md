@@ -1,4 +1,8 @@
 ## Flink CDC 文章资料
+### Flink CDC 3.5 正式发布，新增 PostgreSQL Source 和 Fluss Sink 连接器
+by yux
+文章：https://mp.weixin.qq.com/s/vRVBnB0hILgH7F8h4TMMdA
+日期：2025/09/26
 
 ### Flink CDC 3.4 发布, 优化高频 DDL 处理，支持 Batch 模式，新增 Iceberg 支持
 by 困溺 & 雪尽 
