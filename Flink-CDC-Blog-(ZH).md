@@ -1,4 +1,8 @@
 ## Flink CDC 文章资料
+### 基于Flink CDC的企业级日志实时入湖入流解决方案
+by 雪尽 & 米灵
+文章：https://mp.weixin.qq.com/s/Cize-WFWkAV0ZRrO98tJTw
+
 ### Flink CDC 3.5 正式发布，新增 PostgreSQL Source 和 Fluss Sink 连接器
 by yux
 文章：https://mp.weixin.qq.com/s/vRVBnB0hILgH7F8h4TMMdA
