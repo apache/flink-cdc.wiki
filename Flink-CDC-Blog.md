@@ -1,5 +1,8 @@
 ## Flink CDC Blog
 
+### [Flink CDC 3.7: Schema Expansion for Existing Sink Tables](https://www.linkedin.com/pulse/flink-cdc-37-schema-expansion-existing-sink-tables-yanquan-lv-4dphc/)
+By Yanquan Lv - Sep 26, 2026
+
 ### [Deep Dive into Apache Iceberg with Flink CDC](https://tech.kakao.com/posts/668)
 By SeungMin Lee@Kakao - Feb 22, 2025
 
