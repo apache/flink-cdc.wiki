@@ -1,4 +1,9 @@
 ## Flink CDC 文章资料
+### Flink CDC 3.6.0：支持 Flink 1.20/2.2, MySQL/PostgreSQL入湖入流支持Schema Evolution
+by Apache Flink
+文章：https://mp.weixin.qq.com/s/eR4he6WMpsb92BV5Dyq_eg
+日期：2026/03/31
+
 ### 基于Flink CDC的企业级日志实时入湖入流解决方案
 by 雪尽 & 米灵
 文章：https://mp.weixin.qq.com/s/Cize-WFWkAV0ZRrO98tJTw
