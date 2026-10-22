@@ -1,4 +1,9 @@
 ## Flink CDC 文章资料
+### Apache Flink CDC 3.7 正式发布，AI Transform 与连接器生态全面升级
+by Xiqian
+文章：https://mp.weixin.qq.com/s/fYZBMNjaHyj3QXHJB5JeKA
+日期：2026/10/15
+
 ### Flink CDC 3.6.0：支持 Flink 1.20/2.2, MySQL/PostgreSQL入湖入流支持Schema Evolution
 by Apache Flink
 文章：https://mp.weixin.qq.com/s/eR4he6WMpsb92BV5Dyq_eg
